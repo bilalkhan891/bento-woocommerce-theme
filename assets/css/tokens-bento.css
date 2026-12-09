@@ -1,0 +1,219 @@
+/*
+ * MDHL Store design tokens: "Bento Studio" v1 (2026-12-09), option C
+ * Soft bento-card storefront from the owner's reference shot (a Dribbble-style "nitec" concept):
+ * sage-to-cream canvas, frosted rounded cards, pill search, round icon buttons, arrow CTAs.
+ * Spec: docs/context/design-system-bento.md. Guide: previews/design-system/bento.html
+ *
+ * Same semantic + component token names as tokens.css (A) and tokens-showroom.css (B),
+ * so the theme swaps systems by enqueueing one file. Extra C-only tokens are prefixed --bento-*.
+ */
+
+:root {
+	/* ===== 1. Primitives ===== */
+	--p-orange-50: #fff4ec;
+	--p-orange-100: #ffe3d1;
+	--p-orange-300: #ff9a66;
+	--p-orange-500: #fe5200; /* brand: CTA pill fill (ink label 5.7:1), logo, glow */
+	--p-orange-700: #b83b00; /* orange text: sale price (5.3:1 on card) */
+	--p-orange-900: #5c1d00;
+
+	--p-sage-0: #ffffff;
+	--p-sage-50: #f6f7f4;  /* card base */
+	--p-sage-100: #eef1ec; /* canvas */
+	--p-sage-200: #e2e7e3; /* canvas top, hairlines */
+	--p-sage-300: #cfd6d1;
+	--p-sage-400: #a9aeab; /* decorative only */
+	--p-sage-500: #5e625f; /* muted text (5.4:1 on canvas) */
+	--p-cream-100: #f3f1e3; /* canvas bottom */
+	--p-ink-900: #111214;  /* text, dark circles, icon buttons on hover */
+	--p-ink-700: #2a2c2e;
+
+	--p-green-700: #0e7a43;
+	--p-green-50: #e8f5ec;
+	--p-red-600: #e5484d; /* wishlist heart (icon, not text) */
+	--p-red-700: #b42318;
+	--p-red-50: #fdeeec;
+	--p-amber-700: #b54708;
+	--p-amber-50: #fff6e5;
+	--p-blue-700: #1d4ed8;
+	--p-blue-50: #eef3fe;
+	--p-star: #f2b01e;
+	--p-whatsapp: #1fa855;
+
+	/* ===== 2. Semantic ===== */
+	--c-bg: var(--p-sage-100);
+	--c-surface: rgb(255 255 255 / 62%);   /* frosted card */
+	--c-surface-solid: var(--p-sage-50);   /* fallback without backdrop-filter */
+	--c-surface-sunken: var(--p-sage-100);
+	--c-surface-muted: var(--p-sage-200);
+	--c-surface-inverse: var(--p-ink-900);
+	--c-surface-brand: var(--p-orange-500);
+	--c-surface-brand-soft: var(--p-orange-50);
+	--c-media: #f2f3f0; /* product image wells inside cards (multiply) */
+	--c-scrim: rgb(17 18 20 / 40%);
+	--c-glass: rgb(255 255 255 / 70%);
+
+	--c-text: var(--p-ink-900);
+	--c-text-muted: var(--p-sage-500);
+	--c-text-subtle: var(--p-sage-500);
+	--c-text-inverse: #ffffff;
+	--c-text-inverse-muted: rgb(255 255 255 / 70%);
+	--c-text-brand: var(--p-orange-700);
+	--c-text-on-brand: var(--p-ink-900);
+	--c-link: var(--p-ink-900);
+	--c-link-hover: var(--p-orange-700);
+
+	--c-border: rgb(255 255 255 / 85%);   /* card rim light */
+	--c-border-strong: var(--p-sage-300);
+	--c-border-input: var(--p-sage-400);
+	--c-focus: var(--p-orange-500);
+
+	--c-price: var(--p-ink-900);
+	--c-price-sale: var(--p-orange-700);
+	--c-price-was: var(--p-sage-500);
+	--c-success: var(--p-green-700);
+	--c-success-soft: var(--p-green-50);
+	--c-danger: var(--p-red-700);
+	--c-danger-soft: var(--p-red-50);
+	--c-warning: var(--p-amber-700);
+	--c-warning-soft: var(--p-amber-50);
+	--c-info: var(--p-blue-700);
+	--c-info-soft: var(--p-blue-50);
+	--c-rating: var(--p-star);
+	--c-wish: var(--p-red-600);
+	--c-whatsapp: var(--p-whatsapp);
+
+	/* Type: Geist (variable, OFL; self-host latin subset). */
+	--font-sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--font-display: var(--font-sans);
+	--font-stretch-display: 100%;
+	--font-stretch-label: 100%;
+
+	--text-xs: .75rem;     /* 12 */
+	--text-sm: .875rem;    /* 14 */
+	--text-md: 1rem;       /* 16 */
+	--text-lg: 1.125rem;    /* 18  card titles */
+	--text-xl: clamp(1.25rem, 1.15rem + .4vw, 1.5rem);  /* 20-24 */
+	--text-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);   /* 24-34 */
+	--text-3xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);    /* 32-48 hero */
+
+	--weight-regular: 400;
+	--weight-medium: 500;
+	--weight-semibold: 600;
+	--weight-bold: 600;
+	--weight-black: 600;
+
+	--leading-tight: 1.04;
+	--leading-snug: 1.2;
+	--leading-body: 1.5;
+	--tracking-display: -.035em; /* tight, like the reference headline */
+	--tracking-body: -.006em;
+	--tracking-label: 0;
+	--measure: 56ch;
+
+	--space-0: 0;
+	--space-1: .25rem;
+	--space-2: .5rem;
+	--space-3: .75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4rem;
+	--space-9: 6rem;
+	--space-section: clamp(var(--space-7), 5vw, var(--space-8));
+	--tile-gap: 16px; /* gap between bento cards */
+
+	--radius-xs: 999px;  /* tags are pills too */
+	--radius-sm: 16px;   /* image wells, inputs */
+	--radius-md: 22px;   /* bento cards */
+	--radius-lg: 30px;   /* page frame, sheets */
+	--radius-pill: 999px;
+
+	--shadow-1: 0 1px 2px rgb(30 40 35 / 6%);
+	--shadow-2: 0 10px 30px -12px rgb(30 40 35 / 18%), inset 0 1px 0 rgb(255 255 255 / 90%);
+	--shadow-3: 0 40px 80px -30px rgb(30 40 35 / 35%);
+	--shadow-brand: 0 10px 24px -8px rgb(254 82 0 / 45%);
+
+	--ease-out: cubic-bezier(.22, 1, .36, 1);
+	--ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+	--dur-1: 140ms;
+	--dur-2: 240ms;
+	--dur-3: 420ms;
+	--dur-4: 800ms; /* floating product drift */
+
+	--container: 1240px;
+	--container-narrow: 720px;
+	--gutter: 16px;
+	--tap: 44px;
+	--z-header: 50;
+	--z-bar: 60;
+	--z-drawer: 90;
+	--z-toast: 100;
+
+	/* ===== 3. Component ===== */
+	--btn-h: 46px;
+	--btn-h-sm: 38px;
+	--btn-h-lg: 52px;
+	--btn-px: 22px;
+	--btn-radius: var(--radius-pill);
+	--btn-font: var(--weight-medium) var(--text-md) / 1 var(--font-sans);
+	--btn-primary-bg: var(--p-ink-900);
+	--btn-primary-fg: #ffffff;
+	--btn-buy-bg: var(--p-orange-500);
+	--btn-buy-fg: var(--p-ink-900);
+	--btn-secondary-bg: #ffffff;
+	--btn-secondary-fg: var(--p-ink-900);
+	--btn-secondary-border: transparent;
+	--btn-arrow-size: 36px; /* dark circle with ↗ at the end of a CTA pill */
+
+	--field-h: 48px;
+	--field-radius: var(--radius-pill); /* pill search */
+	--field-border: transparent;
+	--field-bg: #ffffff;
+
+	--card-radius: var(--radius-md);
+	--card-media-bg: var(--c-media);
+	--card-gap: var(--space-2);
+	--card-title: var(--weight-medium) var(--text-lg) / var(--leading-snug) var(--font-sans);
+	--card-price: var(--weight-semibold) var(--text-md) / 1.3 var(--font-sans);
+
+	--badge-h: 26px;
+	--badge-radius: var(--radius-pill);
+	--badge-font: var(--weight-medium) var(--text-sm) / 1 var(--font-sans);
+
+	--chip-h: 36px;
+	--icon-btn: 44px; /* round white header buttons */
+	--header-pill-h: 56px;
+	--mobile-bar-h: 68px;
+
+	/* C-only */
+	--bento-canvas: linear-gradient(170deg, #e2e7e3 0%, #eef1ec 45%, #f3f1e3 100%);
+	--bento-glow: radial-gradient(60% 60% at 70% 40%, rgb(254 82 0 / 10%), transparent 70%);
+	--bento-blur: saturate(150%) blur(18px);
+}
+
+@media (min-width: 768px) { :root { --gutter: 24px; } }
+
+/* Legacy aliases for main.css. */
+:root {
+	--brand: var(--p-ink-900);
+	--accent: var(--p-orange-500);
+	--bg: var(--c-bg);
+	--ink: var(--c-text);
+	--muted: var(--c-text-muted);
+	--line: var(--c-border-strong);
+	--soft: var(--c-surface-sunken);
+	--ok: var(--c-success);
+	--wa: var(--c-whatsapp);
+	--star: var(--c-rating);
+	--radius: var(--radius-md);
+	--shadow: var(--shadow-2);
+	--font: var(--font-sans);
+	--font-head: var(--font-display);
+	--ease: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
+}

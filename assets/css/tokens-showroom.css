@@ -1,0 +1,216 @@
+/*
+ * MDHL Store design tokens: "Showroom" v1 (2026-12-09), option B
+ * Apple-style product showroom: quiet greys, huge type, full-width product tiles, one interactive colour.
+ * Spec: docs/context/design-system-showroom.md. Visual guide: previews/design-system/showroom.html
+ *
+ * Uses the SAME semantic and component token names as tokens.css ("Factory Finish").
+ * The theme swaps systems by enqueueing one file or the other; components don't change.
+ * No Apple assets are used: no SF Pro files, logos or images. The system stack renders
+ * the platform font (SF on Apple devices, Roboto on Android, Segoe on Windows); Inter is the web fallback.
+ */
+
+:root {
+	/* ===== 1. Primitives ===== */
+	--p-orange-50: #fff5ef;
+	--p-orange-100: #ffe6d6;
+	--p-orange-300: #ff9a66;
+	--p-orange-400: #ff7a3d; /* links on black tiles */
+	--p-orange-500: #fe5200; /* official brand orange: logo, "New" eyebrow, badges */
+	--p-orange-600: #c24100; /* interactive: buttons + links (5.2:1 white / on #f5f5f7 4.8:1) */
+	--p-orange-700: #a33400; /* hover / pressed */
+	--p-orange-800: #8f2e00;
+	--p-orange-900: #5c1d00;
+
+	--p-grey-0: #ffffff;
+	--p-grey-50: #fbfbfd;  /* nav glass base, page */
+	--p-grey-100: #f5f5f7; /* section tiles, footer */
+	--p-grey-200: #e8e8ed; /* dividers */
+	--p-grey-300: #d2d2d7; /* field borders, hairlines */
+	--p-grey-400: #86868b; /* large secondary text, icons only (3.6:1) */
+	--p-grey-500: #6e6e73; /* secondary text (5.1:1) */
+	--p-grey-800: #1d1d1f; /* primary text */
+	--p-grey-900: #000000; /* dark tiles */
+
+	--p-green-700: #0e7a43;
+	--p-green-50: #ecf7f0;
+	--p-red-700: #c2271c;
+	--p-red-50: #fdeeec;
+	--p-amber-700: #b54708;
+	--p-amber-50: #fff6e5;
+	--p-blue-700: #0066cc;
+	--p-blue-50: #eef4fc;
+	--p-star: #f2a516;
+	--p-whatsapp: #1fa855;
+
+	/* ===== 2. Semantic (same names as tokens.css) ===== */
+	--c-bg: var(--p-grey-0);
+	--c-surface: var(--p-grey-0);
+	--c-surface-sunken: var(--p-grey-100);
+	--c-surface-muted: var(--p-grey-200);
+	--c-surface-inverse: var(--p-grey-900);
+	--c-surface-brand: var(--p-orange-600);
+	--c-surface-brand-soft: var(--p-orange-50);
+	--c-media: var(--p-grey-100); /* product tiles: white-bg photos multiply into it */
+	--c-scrim: rgb(0 0 0 / 40%);
+	--c-glass: rgb(251 251 253 / 80%);
+
+	--c-text: var(--p-grey-800);
+	--c-text-muted: var(--p-grey-500);
+	--c-text-subtle: var(--p-grey-500);
+	--c-text-inverse: #f5f5f7;
+	--c-text-inverse-muted: var(--p-grey-400);
+	--c-text-brand: var(--p-orange-600);
+	--c-text-on-brand: #ffffff;
+	--c-link: var(--p-orange-600);
+	--c-link-hover: var(--p-orange-700);
+	--c-link-on-dark: var(--p-orange-400);
+	--c-eyebrow: var(--p-orange-500); /* "New" above product names: large/bold text only */
+
+	--c-border: var(--p-grey-200);
+	--c-border-strong: var(--p-grey-300);
+	--c-border-input: var(--p-grey-400);
+	--c-focus: rgb(194 65 0 / 60%);
+
+	--c-price: var(--p-grey-800);
+	--c-price-sale: var(--p-orange-600);
+	--c-price-was: var(--p-grey-500);
+	--c-success: var(--p-green-700);
+	--c-success-soft: var(--p-green-50);
+	--c-danger: var(--p-red-700);
+	--c-danger-soft: var(--p-red-50);
+	--c-warning: var(--p-amber-700);
+	--c-warning-soft: var(--p-amber-50);
+	--c-info: var(--p-blue-700);
+	--c-info-soft: var(--p-blue-50);
+	--c-rating: var(--p-star);
+	--c-whatsapp: var(--p-whatsapp);
+
+	/* Type: the platform's own UI font, Inter where there isn't a good one. */
+	--font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+	--font-display: var(--font-sans);
+	--font-stretch-display: 100%;
+	--font-stretch-label: 100%;
+
+	/* Showroom scale: big jumps at the top, 17px body. */
+	--text-xs: .75rem;      /* 12  legal, footer, badges */
+	--text-sm: .875rem;     /* 14  meta, card buttons */
+	--text-md: 1.0625rem;   /* 17  body */
+	--text-lg: 1.3125rem;   /* 21  subheads, tile copy */
+	--text-xl: clamp(1.5rem, 1.25rem + 1vw, 1.75rem);  /* 24-28  card headlines */
+	--text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3rem);     /* 32-48  section titles */
+	--text-3xl: clamp(2.5rem, 1.6rem + 4.4vw, 5rem);   /* 40-80  hero product name */
+
+	--weight-regular: 400;
+	--weight-medium: 500;
+	--weight-semibold: 600;
+	--weight-bold: 600; /* the showroom tops out at semibold */
+	--weight-black: 600;
+
+	--leading-tight: 1.05;
+	--leading-snug: 1.2;
+	--leading-body: 1.47;
+	--tracking-display: -.015em;
+	--tracking-body: -.022em; /* 17px body */
+	--tracking-label: 0;
+	--measure: 60ch;
+
+	--space-0: 0;
+	--space-1: .25rem;
+	--space-2: .5rem;
+	--space-3: .75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 5rem;
+	--space-9: 8rem;
+	--space-section: clamp(var(--space-8), 9vw, var(--space-9)); /* generous air */
+	--tile-gap: 12px;
+
+	--radius-xs: 6px;
+	--radius-sm: 12px;
+	--radius-md: 18px;  /* cards */
+	--radius-lg: 28px;  /* tiles, sheets */
+	--radius-pill: 980px;
+
+	--shadow-1: 0 2px 6px rgb(0 0 0 / 6%);
+	--shadow-2: 2px 4px 12px rgb(0 0 0 / 8%);
+	--shadow-3: 0 30px 60px -20px rgb(0 0 0 / 25%);
+	--shadow-brand: none;
+
+	--ease-out: cubic-bezier(.28, .11, .32, 1);
+	--ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+	--dur-1: 150ms;
+	--dur-2: 250ms;
+	--dur-3: 400ms;
+	--dur-4: 700ms; /* scroll reveals, image settle */
+
+	--container: 1024px;   /* text + store grids */
+	--container-wide: 1440px; /* full tiles */
+	--container-narrow: 692px;
+	--gutter: 22px;
+	--tap: 44px;
+	--z-header: 50;
+	--z-bar: 60;
+	--z-drawer: 90;
+	--z-toast: 100;
+
+	/* ===== 3. Component ===== */
+	--btn-h: 44px;
+	--btn-h-sm: 36px;
+	--btn-h-lg: 52px;
+	--btn-px: 22px;
+	--btn-radius: var(--radius-pill);
+	--btn-font: var(--weight-regular) var(--text-md) / 1 var(--font-sans);
+	--btn-primary-bg: var(--p-orange-600);
+	--btn-primary-fg: #ffffff;
+	--btn-buy-bg: var(--p-orange-600);
+	--btn-buy-fg: #ffffff;
+	--btn-secondary-bg: transparent;
+	--btn-secondary-fg: var(--p-orange-600);
+	--btn-secondary-border: var(--p-orange-600);
+
+	--field-h: 52px;
+	--field-radius: var(--radius-sm);
+	--field-border: var(--c-border-input);
+	--field-bg: var(--c-surface);
+
+	--card-radius: var(--radius-md);
+	--card-media-bg: var(--c-media);
+	--card-gap: var(--space-2);
+	--card-title: var(--weight-semibold) var(--text-md) / var(--leading-snug) var(--font-sans);
+	--card-price: var(--weight-regular) var(--text-md) / 1.3 var(--font-sans);
+
+	--badge-h: 22px;
+	--badge-radius: var(--radius-xs);
+	--badge-font: var(--weight-semibold) var(--text-xs) / 1 var(--font-sans);
+
+	--chip-h: 36px;
+	--header-pill-h: 48px; /* full-width glass bar, not a floating pill */
+	--mobile-bar-h: 64px;
+}
+
+@media (max-width: 734px) { :root { --gutter: 16px; --tile-gap: 10px; } }
+
+/* Legacy aliases for main.css (same as tokens.css). */
+:root {
+	--brand: var(--p-grey-800);
+	--accent: var(--p-orange-500);
+	--bg: var(--c-bg);
+	--ink: var(--c-text);
+	--muted: var(--c-text-muted);
+	--line: var(--c-border);
+	--soft: var(--c-surface-sunken);
+	--ok: var(--c-success);
+	--wa: var(--c-whatsapp);
+	--star: var(--c-rating);
+	--radius: var(--radius-md);
+	--shadow: var(--shadow-2);
+	--font: var(--font-sans);
+	--font-head: var(--font-display);
+	--ease: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
+}

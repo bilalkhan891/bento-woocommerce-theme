@@ -1,0 +1,18 @@
+/*
+Theme Name: Bento WooCommerce
+Theme URI: https://github.com/bilalkhan891/bento-woocommerce-theme
+Author: Bilal Afridi
+Author URI: https://bilalafridi.com/
+Description: Lightweight WooCommerce theme with a soft "Bento Studio" design system: frosted cards, pill buttons, Geist font. Add to cart + Buy now, filter drawer, wishlist, quick view, cart drawer, photo reviews and a mobile bottom bar. No page builder, no jQuery in theme code. Live demo: https://mdhlstore.pk
+Version: 0.2.4
+Requires at least: 6.4
+Tested up to: 6.9
+Requires PHP: 8.0
+WC requires at least: 8.0
+Text Domain: mdhl
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Tags: e-commerce, custom-logo, custom-menu, featured-images, custom-colors
+*/
+
+/* Styles: assets/css/fonts.css → tokens-bento.css → main.css → bento.css (see inc/assets.php). */

@@ -1,0 +1,230 @@
+/*
+ * MDHL Store design tokens: "Factory Finish" v1 (2026-12-09)
+ * Spec: docs/context/design-system.md. Visual guide: previews/design-system/index.html
+ *
+ * Three tiers, each referencing only the tier above it:
+ *   1. Primitives  (--p-*)  raw values. Never use them in components.
+ *   2. Semantic    (--c-*, --space-*, --text-*, --radius-*, ...) say what a value is for.
+ *   3. Component   (--btn-*, --card-*, --badge-*, ...) per-component knobs.
+ * The legacy aliases at the end keep main.css working while it migrates.
+ * The Customizer still overrides --brand / --accent / --bg (inc/options.php).
+ */
+
+/* The Archivo @font-face lives in fonts.css, enqueued before this file. */
+
+:root {
+	/* ===== 1. Primitives ===== */
+	/* MDHL orange, built around the official #fe5200 (step 500). */
+	--p-orange-50: #fff5ef;
+	--p-orange-100: #ffe6d6;
+	--p-orange-200: #ffc8a8;
+	--p-orange-300: #ff9a66;
+	--p-orange-400: #ff7433;
+	--p-orange-500: #fe5200; /* official brand orange */
+	--p-orange-600: #e04800;
+	--p-orange-700: #b83b00; /* 5.7:1 on white: orange TEXT at any size */
+	--p-orange-800: #8f2e00;
+	--p-orange-900: #5c1d00;
+
+	/* Graphite: a neutral ramp with a faint cool tint (tools, metal, packaging). */
+	--p-graphite-0: #ffffff;
+	--p-graphite-25: #fafafa;
+	--p-graphite-50: #f5f6f7;
+	--p-graphite-100: #eef0f2;
+	--p-graphite-200: #e4e6e9;
+	--p-graphite-300: #c9cdd2;
+	--p-graphite-400: #8a9099; /* 3.2:1: icons/borders only, never body text */
+	--p-graphite-500: #5f6670; /* 5.8:1: muted text */
+	--p-graphite-600: #4a5059;
+	--p-graphite-700: #2b2f35;
+	--p-graphite-800: #1f2226;
+	--p-graphite-900: #1a1a1a; /* brand near-black */
+
+	--p-green-50: #ecf7f0;
+	--p-green-700: #0e7a43;
+	--p-red-50: #fdeeec;
+	--p-red-700: #b42318;
+	--p-amber-50: #fff6e5;
+	--p-amber-700: #b54708;
+	--p-blue-50: #eef3fe;
+	--p-blue-700: #1d4ed8;
+	--p-star: #f2a516;
+	--p-whatsapp: #1fa855;
+
+	/* ===== 2. Semantic ===== */
+	/* Surfaces */
+	--c-bg: var(--p-graphite-0);           /* page */
+	--c-surface: var(--p-graphite-0);      /* cards, panels, drawers */
+	--c-surface-sunken: var(--p-graphite-50); /* strips, inputs' group bg, table heads */
+	--c-surface-muted: var(--p-graphite-100); /* hover fills, skeletons */
+	--c-surface-inverse: var(--p-graphite-900); /* announcement bar, footer, dark bands */
+	--c-surface-brand: var(--p-orange-500); /* rare: promo band, badge, Buy now */
+	--c-surface-brand-soft: var(--p-orange-50); /* selected chip, highlight row */
+	--c-media: #f4f4f2; /* product image tile; white-bg photos blend into it (multiply) */
+	--c-scrim: rgb(16 18 22 / 55%);
+	--c-glass: rgb(255 255 255 / 88%);     /* floating header pill */
+
+	/* Text */
+	--c-text: var(--p-graphite-900);
+	--c-text-muted: var(--p-graphite-500);
+	--c-text-subtle: var(--p-graphite-600);
+	--c-text-inverse: #ffffff;
+	--c-text-inverse-muted: rgb(255 255 255 / 72%);
+	--c-text-brand: var(--p-orange-700);   /* orange text on light bg, AA at any size */
+	--c-text-on-brand: var(--p-graphite-900); /* default label on orange fills (5.3:1) */
+	--c-link: var(--p-graphite-900);
+	--c-link-hover: var(--p-orange-700);
+
+	/* Lines */
+	--c-border: var(--p-graphite-200);
+	--c-border-strong: var(--p-graphite-300);
+	--c-border-input: var(--p-graphite-400); /* 3:1 non-text contrast for form fields */
+	--c-focus: var(--p-orange-500);
+
+	/* Commerce + status */
+	--c-price: var(--p-graphite-900);
+	--c-price-sale: var(--p-orange-700);
+	--c-price-was: var(--p-graphite-500);
+	--c-success: var(--p-green-700);
+	--c-success-soft: var(--p-green-50);
+	--c-danger: var(--p-red-700);
+	--c-danger-soft: var(--p-red-50);
+	--c-warning: var(--p-amber-700);
+	--c-warning-soft: var(--p-amber-50);
+	--c-info: var(--p-blue-700);
+	--c-info-soft: var(--p-blue-50);
+	--c-rating: var(--p-star);
+	--c-whatsapp: var(--p-whatsapp);
+
+	/* Type: one variable family. Archivo's width axis gives the heading voice. */
+	--font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+	--font-display: var(--font-sans);
+	--font-stretch-display: 112%; /* semi-expanded headings, like product box lettering */
+	--font-stretch-label: 100%;
+
+	/* Type scale: 7 steps, ~1.2 ratio, fluid at the top. Nothing below 12px. */
+	--text-xs: .75rem;    /* 12px  badges, legal */
+	--text-sm: .875rem;   /* 14px  meta, captions, card buttons */
+	--text-md: 1rem;      /* 16px  body, inputs (16px stops iOS zoom) */
+	--text-lg: 1.125rem;  /* 18px  lead, card price, Buy now (lg) */
+	--text-xl: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);   /* 20-24  h3, product price */
+	--text-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); /* 24-36  h2, product title */
+	--text-3xl: clamp(2rem, 1.4rem + 3vw, 3.5rem);      /* 32-56  hero h1 */
+
+	--weight-regular: 400;
+	--weight-medium: 500;
+	--weight-semibold: 600;
+	--weight-bold: 700;
+	--weight-black: 800;
+
+	--leading-tight: 1.08; /* display */
+	--leading-snug: 1.3;   /* titles, cards */
+	--leading-body: 1.6;
+	--tracking-display: -.02em;
+	--tracking-label: .08em; /* small uppercase labels only (nav, tools) */
+	--measure: 68ch;
+
+	/* Space: 4px base. */
+	--space-0: 0;
+	--space-1: .25rem;  /* 4 */
+	--space-2: .5rem;   /* 8 */
+	--space-3: .75rem;  /* 12 */
+	--space-4: 1rem;    /* 16 */
+	--space-5: 1.5rem;  /* 24 */
+	--space-6: 2rem;    /* 32 */
+	--space-7: 3rem;    /* 48 */
+	--space-8: 4rem;    /* 64 */
+	--space-9: 6rem;    /* 96 */
+	--space-section: clamp(var(--space-7), 6vw, var(--space-9));
+
+	/* Radius: 4 values + pill. */
+	--radius-xs: 4px;   /* badges, tags */
+	--radius-sm: 8px;   /* inputs, small tiles */
+	--radius-md: 12px;  /* cards, media, dropdown panels */
+	--radius-lg: 20px;  /* drawers, modals, bento tiles */
+	--radius-pill: 999px; /* buttons, chips, header pill */
+
+	/* Elevation: 3 levels, tinted shadows (not grey haze). */
+	--shadow-1: 0 1px 2px rgb(16 18 22 / 6%), 0 1px 1px rgb(16 18 22 / 4%);
+	--shadow-2: 0 6px 16px -4px rgb(16 18 22 / 12%), 0 2px 4px rgb(16 18 22 / 6%);
+	--shadow-3: 0 24px 48px -12px rgb(16 18 22 / 24%);
+	--shadow-brand: 0 8px 20px -6px rgb(254 82 0 / 45%);
+
+	/* Motion */
+	--ease-out: cubic-bezier(.2, .7, .2, 1);
+	--ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+	--dur-1: 120ms; /* press, colour */
+	--dur-2: 200ms; /* hover, small moves */
+	--dur-3: 320ms; /* drawers, sheets */
+	--dur-4: 500ms; /* image zoom, reveals */
+
+	/* Layout */
+	--container: 1280px;
+	--container-narrow: 760px;
+	--gutter: 16px;
+	--tap: 44px; /* minimum touch target */
+	--z-header: 50;
+	--z-bar: 60;
+	--z-drawer: 90;
+	--z-toast: 100;
+
+	/* ===== 3. Component tokens ===== */
+	--btn-h: 48px;
+	--btn-h-sm: 40px;
+	--btn-h-lg: 56px;
+	--btn-px: var(--space-5);
+	--btn-radius: var(--radius-pill);
+	--btn-font: var(--weight-bold) var(--text-md) / 1 var(--font-sans);
+	--btn-primary-bg: var(--c-surface-inverse);
+	--btn-primary-fg: var(--c-text-inverse);
+	--btn-buy-bg: var(--c-surface-brand);
+	--btn-buy-fg: var(--c-text-on-brand); /* ink; white only at btn-lg size (see spec) */
+	--btn-secondary-bg: transparent;
+	--btn-secondary-fg: var(--c-text);
+	--btn-secondary-border: var(--c-text);
+
+	--field-h: 48px;
+	--field-radius: var(--radius-sm);
+	--field-border: var(--c-border-input);
+	--field-bg: var(--c-surface);
+
+	--card-radius: var(--radius-md);
+	--card-media-bg: var(--c-media);
+	--card-gap: var(--space-2);
+	--card-title: var(--weight-medium) var(--text-sm) / var(--leading-snug) var(--font-sans);
+	--card-price: var(--weight-bold) var(--text-lg) / 1.2 var(--font-sans);
+
+	--badge-h: 22px;
+	--badge-radius: var(--radius-xs);
+	--badge-font: var(--weight-bold) var(--text-xs) / 1 var(--font-sans);
+
+	--chip-h: 36px;
+	--header-pill-h: 52px;
+	--mobile-bar-h: 64px;
+}
+
+@media (min-width: 768px) { :root { --gutter: 24px; --card-title: var(--weight-medium) var(--text-md) / var(--leading-snug) var(--font-sans); } }
+@media (min-width: 1200px) { :root { --gutter: 32px; } }
+
+/* ---------- Legacy aliases (main.css names → semantic tokens). Remove once main.css is migrated. ---------- */
+:root {
+	--brand: var(--p-graphite-900);
+	--accent: var(--p-orange-500);
+	--bg: var(--c-bg);
+	--ink: var(--c-text);
+	--muted: var(--c-text-muted);
+	--line: var(--c-border);
+	--soft: var(--c-surface-sunken);
+	--ok: var(--c-success);
+	--wa: var(--c-whatsapp);
+	--star: var(--c-rating);
+	--radius: var(--radius-md);
+	--shadow: var(--shadow-2);
+	--font: var(--font-sans);
+	--font-head: var(--font-display);
+	--ease: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
+}
